@@ -1,18 +1,23 @@
-🔵 Blue Detection - Advanced Data Exfiltration Guard
+🔵 Blue Detection - 
+
 Blue Detection est un outil de défense (Blue Team) conçu pour détecter en temps réel les tentatives d'exfiltration de données sur un poste de travail. Il combine l'analyse heuristique du trafic réseau, la surveillance du système de fichiers et l'inspection profonde des paquets (DPI) pour identifier les comportements suspects.
+
 🛡️ Fonctionnalités Principales
 1. 🌐 Analyse Heuristique Réseau
 Détecte les anomalies de volume sortant (Upload) selon deux modèles :
 Short Window (5s) : Détecte les pics violents (ex: envoi rapide d'un fichier ZIP).
 Long Window (60s) : Détecte l'exfiltration "Low & Slow" (fuite de données lente et soutenue).
+
 2. 📂 Surveillance Fichiers (Watchdog)
 Surveille en temps réel les dossiers critiques (Documents, Bureau, etc.) :
 Détection de création, modification et suppression de fichiers.
 Alerte "Contenu Sensible" : Analyse les noms de fichiers pour détecter des mots-clés critiques (password, secret, key, confid, etc.) ou des extensions sensibles (.pem, .kdbx).
+
 3. 📤 Deep Packet Inspection (DPI)
 Utilise Scapy pour analyser les paquets HTTP non chiffrés :
 Intercepte les requêtes POST et PUT.
 Extrait et affiche le nom du fichier en cours d'upload et sa destination.
+
 4. 🖥️ Interface Graphique (GUI)
 Tableau de bord sombre (Dark Mode) moderne.
 Logs en temps réel avec code couleur (Critique/Info/Réseau).
